@@ -3,11 +3,9 @@ import {
   PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer
 } from 'recharts';
 import GraficoSkeleton from './GraficoSkeleton';
-import { getMetricas } from '../../services/api';
+import { metricasPromise } from '../../services/promises';
 
 const CORES = ['#22c55e', '#ef4444'];
-
-const metricasPromise = getMetricas();
 
 const Grafico = () => {
   const { data } = use(metricasPromise);

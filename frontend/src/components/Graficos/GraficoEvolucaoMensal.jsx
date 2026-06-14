@@ -4,9 +4,7 @@ import {
   Tooltip, ResponsiveContainer
 } from 'recharts';
 import GraficoSkeleton from './GraficoSkeleton';
-import { getMetricas } from '../../services/api';
-
-const metricasPromise = getMetricas();
+import { metricasPromise } from '../../services/promises';
 
 const MESES = {
   '1': 'Janeiro', '2': 'Fevereiro', '3': 'Março', '4': 'Abril',

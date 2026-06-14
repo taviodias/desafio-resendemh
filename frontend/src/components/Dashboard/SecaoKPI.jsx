@@ -1,10 +1,7 @@
 import { Suspense, use } from 'react';
 import KPICard from '../KPICard/KPICard';
 import KPICardSkeleton from '../KPICard/KPICardSkeleton';
-import { getMetricas } from '../../services/api';
-
-
-const metricasPromise = getMetricas();
+import { metricasPromise } from '../../services/promises';
 
 const CardsKPI = () => {
   const { data } = use(metricasPromise)
@@ -54,4 +51,4 @@ const SecaoKPI = () => {
   )
 }
 
-export default SecaoKPI
+export default SecaoKPI;
