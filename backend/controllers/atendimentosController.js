@@ -1,4 +1,4 @@
-import dadosBrutos from '../data/atendimentos.json';
+import dadosBrutos from '../data/atendimentos.json' with { type: 'json' };
 import { mapearAtendimento } from './mapearatendimento.js';
 
 const atendimentos = dadosBrutos.map(mapearAtendimento);
@@ -53,28 +53,16 @@ export const getMetricas = (req, res) => {
     const realizados = atendimentos.filter((a) => a.agendamentoRealizado === 'Sim').length;
     const naoRealizados = atendimentos.filter((a) => a.agendamentoRealizado === 'Não').length;
 
-    // Distribuição por status para gráfico de pizza/barras
-    const porStatus = atendimentos.reduce((acc, a) => {
-      acc[a.status] = (acc[a.status] || 0) + 1;
-      return acc;
-    }, {});
-
-    // Distribuição por tipo (Online, Presencial, etc.)
-    const porTipo = atendimentos.reduce((acc, a) => {
-      acc[a.tipo] = (acc[a.tipo] || 0) + 1;
-      return acc;
-    }, {});
-
-    // Evolução mensal para gráfico de linha
     const porMes = atendimentos.reduce((acc, a) => {
-      const mes = a.data.substring(0, 7); // "YYYY-MM"
-      acc[mes] = (acc[mes] || 0) + 1;
-      return acc;
+      const atendimentoMeses = acc;
+      const mes = a.dataAgendamento.split('/')[0];
+      atendimentoMeses[mes] = (atendimentoMeses[mes] || 0) + 1;
+      return atendimentoMeses;
     }, {});
 
     res.json({
       success: true,
-      data: { total, realizados, naoRealizados, porStatus, porTipo, porMes },
+      data: { total, realizados, naoRealizados, porMes },
     });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Erro interno do servidor' });
