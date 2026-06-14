@@ -46,7 +46,7 @@ const TabelaAtendimentos = () => {
                   </tr>
                 ) : (
                   atendimentos.map((a) => (
-                    <tr key={a.id} className="hover:bg-gray-50 transition-colors">
+                    <tr key={a.codAgendamento} className="hover:bg-gray-50 transition-colors">
                       <td className="py-3 pr-4 font-medium text-gray-800">{a.nomeAssistido}</td>
                       <td className="py-3 pr-4 text-gray-600">{new Date(a.dataAgendamento).toLocaleDateString()}</td>
                       <td className="py-3 pr-4 text-gray-600">{a.horaInicio} – {a.horaFim}</td>
