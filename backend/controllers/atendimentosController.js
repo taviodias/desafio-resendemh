@@ -5,7 +5,7 @@ const atendimentos = dadosBrutos.map(mapearAtendimento);
 
 export const listarAtendimentos = (req, res) => {
   try {
-    const { busca, status, tipo, page = 1, limit = 10 } = req.query;
+    const { busca, page = 1, limit = 10 } = req.query;
 
     let resultado = [...atendimentos];
 
@@ -16,18 +16,6 @@ export const listarAtendimentos = (req, res) => {
           a.nomeAssistido.toLowerCase().includes(termo) ||
           a.responsavelAgendamento.toLowerCase().includes(termo) ||
           (a.organizacao && a.organizacao.toLowerCase().includes(termo))
-      );
-    }
-
-    if (status) {
-      resultado = resultado.filter(
-        (a) => a.status.toLowerCase() === status.toLowerCase()
-      );
-    }
-
-    if (tipo) {
-      resultado = resultado.filter(
-        (a) => a.tipo.toLowerCase() === tipo.toLowerCase()
       );
     }
 
