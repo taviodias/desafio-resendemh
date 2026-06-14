@@ -2,6 +2,7 @@ import useAtendimentos from '../../hooks/useAtendimentos';
 import Filtros from './Filtros';
 import Paginacao from './Paginacao';
 import TabelaSkeleton from './TabelaSkeleton';
+import BotoesExportacao from './BotoesExportacao';
 
 const TabelaAtendimentos = () => {
   const { atendimentos, meta, loading, error, filtros, atualizarFiltro, irParaPagina } =
@@ -20,7 +21,7 @@ const TabelaAtendimentos = () => {
       <h2 className="text-base font-semibold text-gray-700 mb-4">
         Agendamentos
       </h2>
-
+      <BotoesExportacao filtros={filtros} />
       <Filtros filtros={filtros} atualizarFiltro={atualizarFiltro} />
 
       {loading ? (

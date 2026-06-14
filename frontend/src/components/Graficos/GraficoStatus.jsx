@@ -10,7 +10,6 @@ const CORES = ['#22c55e', '#ef4444'];
 const Grafico = () => {
   const { data } = use(metricasPromise);
   const status = data.data.porStatus ?? {};
-  console.log('Métricas de status:', status);
 
   const dadosGrafico = Object.entries(status)
     .map(([status, total]) => ({

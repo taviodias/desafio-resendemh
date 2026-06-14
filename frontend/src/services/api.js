@@ -10,4 +10,7 @@ export const getAtendimentos = (params) =>
 export const getMetricas = () =>
   api.get('/atendimentos/metricas');
 
+export const getTodosAtendimentos = (params) =>
+  api.get('/atendimentos', { params: { ...params, limit: 99999, page: 1 } });
+
 export default api;
