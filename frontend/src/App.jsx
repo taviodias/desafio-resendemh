@@ -1,6 +1,7 @@
 import SecaoKPI from "./components/Dashboard/SecaoKPI";
 import GraficoStatus from "./components/Graficos/GraficoStatus";
 import GraficoEvolucaoMensal from "./components/Graficos/GraficoEvolucaoMensal";
+import TabelaAtendimentos from './components/Tabela/TabelaAtendimentos';
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
         <GraficoStatus />
         <GraficoEvolucaoMensal />
       </div>
+      <TabelaAtendimentos />
     </div>
   )
 }
