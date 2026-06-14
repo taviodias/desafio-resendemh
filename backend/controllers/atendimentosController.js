@@ -41,6 +41,13 @@ export const getMetricas = (req, res) => {
     const realizados = atendimentos.filter((a) => a.agendamentoRealizado === 'Sim').length;
     const naoRealizados = atendimentos.filter((a) => a.agendamentoRealizado === 'Não').length;
 
+    const porStatus = atendimentos.reduce((acc, a) => {
+      const atendimentoStatus = acc;
+      const status = a.status;
+      atendimentoStatus[status] = (atendimentoStatus[status] || 0) + 1;
+      return atendimentoStatus;
+    }, {});
+
     const porMes = atendimentos.reduce((acc, a) => {
       const atendimentoMeses = acc;
       const mes = a.dataAgendamento.split('/')[0];
@@ -50,7 +57,7 @@ export const getMetricas = (req, res) => {
 
     res.json({
       success: true,
-      data: { total, realizados, naoRealizados, porMes },
+      data: { total, realizados, naoRealizados, porMes, porStatus },
     });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Erro interno do servidor' });
