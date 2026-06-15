@@ -11,6 +11,8 @@
 
 ## Como executar
 
+Clone este repositório e abra 2 terminais
+
 ### Terminal 1 — Back-end
 
 ```bash
